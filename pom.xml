@@ -53,6 +53,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-autoconfigure</artifactId>
+            <version>4.0.6</version>
             <optional>true</optional>
         </dependency>
 
@@ -60,6 +61,7 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
+            <version>7.0.7</version>
             <optional>true</optional>
         </dependency>
 
@@ -67,6 +69,7 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>
+            <version>7.0.7</version>
             <optional>true</optional>
         </dependency>
 
@@ -82,11 +85,13 @@
         <dependency>
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-config</artifactId>
+            <version>7.0.5</version>
             <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-web</artifactId>
+            <version>7.0.5</version>
             <optional>true</optional>
         </dependency>
     </dependencies>
