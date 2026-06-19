@@ -1,0 +1,36 @@
+name: "✨ Feature request"
+description: "Suggest an improvement for this project"
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What problem are you trying to solve?
+      placeholder: Describe the context.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What do you suggest?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Are there other options you evaluated?
+  - type: checkboxes
+    attributes:
+      label: Validation
+      options:
+        - label: "I searched existing issues/discussions before opening this request."
+          required: true

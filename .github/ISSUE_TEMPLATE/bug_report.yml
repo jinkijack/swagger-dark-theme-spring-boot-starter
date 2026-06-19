@@ -1,0 +1,48 @@
+name: "🐛 Bug report"
+description: "Report a problem to help improve this project"
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for opening a bug report.
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+      description: What happened?
+      placeholder: Describe the current behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps to reproduce the issue.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions used
+      description: Starter, Spring Boot, and Java versions.
+      placeholder: "starter 1.0.0 / Spring Boot 4.x / Java 21"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or evidence
+      description: Paste stacktrace, logs, or relevant screenshots.
+      render: shell

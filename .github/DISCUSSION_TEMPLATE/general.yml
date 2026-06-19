@@ -1,0 +1,21 @@
+title: "[General] "
+labels:
+  - discussion
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for starting a discussion.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What is the main topic or question?
+      placeholder: Explain the context for the community.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: Include examples, links, logs, or references.
