@@ -12,7 +12,7 @@ jobs:
     name: Changelog updated
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -42,7 +42,7 @@ jobs:
     # automatically once it is made public.
     if: ${{ github.event.repository.visibility == 'public' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Review dependencies for known vulnerabilities
         uses: actions/dependency-review-action@v4
