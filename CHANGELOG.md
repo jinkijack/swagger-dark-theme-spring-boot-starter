@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+> **How this file is maintained**
+> Every pull request must add an entry under `## [Unreleased]` (this is enforced by
+> CI). When a release reaches `main`, the release pipeline automatically converts
+> `## [Unreleased]` into a versioned section and opens a fresh, empty `## [Unreleased]`
+> for the next cycle. Do not edit released sections by hand.
+
+## [Unreleased]
+
+### Added
+
+- Dark theme and light/dark toggle button for the springdoc-openapi Swagger UI.
+- `swagger-dark-theme-spring-boot-starter` for Spring Boot 3/4 (`jakarta`, springdoc 2.x).
+- `swagger-dark-theme-spring-boot2-starter` for Spring Boot 2.x (`javax`, springdoc 1.x).

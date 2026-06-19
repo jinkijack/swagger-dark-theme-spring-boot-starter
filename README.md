@@ -1,7 +1,16 @@
 # Swagger Dark Theme — Spring Boot Starter
 
+[![CI](https://github.com/jinkijack/swagger-dark-theme-spring-boot-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/jinkijack/swagger-dark-theme-spring-boot-starter/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/jinkijack/swagger-dark-theme-spring-boot-starter/actions/workflows/codeql.yml/badge.svg)](https://github.com/jinkijack/swagger-dark-theme-spring-boot-starter/actions/workflows/codeql.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/dev.tiagocarvalho/swagger-dark-theme-spring-boot-starter.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/dev.tiagocarvalho/swagger-dark-theme-spring-boot-starter)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 Adds a **dark theme** and a **toggle button** (🌙/☀️) to the springdoc-openapi
 Swagger UI via auto-configuration. No code required in the consuming project.
+
+> **Contributing & releases:** this repo uses GitFlow with automated CI and
+> publishing. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`docs/GITFLOW.md`](docs/GITFLOW.md)
+> and [`PUBLISHING.md`](PUBLISHING.md).
 
 ## Usage
 

@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    target-branch: develop
+    labels:
+      - dependencies
+    groups:
+      spring:
+        patterns:
+          - "org.springframework*"
+    # Never auto-bump majors: that would cross the javax↔jakarta boundary and break
+    # the legacy module. Major upgrades are reviewed and applied manually.
+    ignore:
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.springframework:*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.springframework.security:*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    target-branch: develop
+    labels:
+      - dependencies
+      - ci
