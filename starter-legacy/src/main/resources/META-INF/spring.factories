@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+dev.tiagocarvalho.swaggertheme.SwaggerThemeAutoConfiguration,\
+dev.tiagocarvalho.swaggertheme.SwaggerThemeSecurityConfiguration

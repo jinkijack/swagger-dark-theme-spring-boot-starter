@@ -5,12 +5,26 @@ Swagger UI via auto-configuration. No code required in the consuming project.
 
 ## Usage
 
-Add the dependency to your API's `pom.xml`:
+Pick the artifact that matches your Spring Boot line. They are **separate
+artifacts** on purpose, so an automated dependency bump never silently moves a
+Spring Boot 2 app onto the `jakarta` build (which would fail at runtime).
+
+**Spring Boot 3 / 4** (`jakarta.servlet`, springdoc-openapi **2.x**):
 
 ```xml
 <dependency>
     <groupId>dev.tiagocarvalho</groupId>
     <artifactId>swagger-dark-theme-spring-boot-starter</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+
+**Spring Boot 2.x** (`javax.servlet`, springdoc-openapi **1.x**):
+
+```xml
+<dependency>
+    <groupId>dev.tiagocarvalho</groupId>
+    <artifactId>swagger-dark-theme-spring-boot2-starter</artifactId>
     <version>1.0.0</version>
 </dependency>
 ```
@@ -30,25 +44,57 @@ header and the choice (light/dark) is persisted in the browser's `localStorage`.
 - **Context-path aware**: the CSS/JS URLs use `request.getContextPath()`, so it
   works with any `server.servlet.context-path`.
 
-## Requirements
+## Compatibility
 
-- Spring Boot 3+/4 (`AutoConfiguration.imports` mechanism)
-- springdoc-openapi **webmvc**-ui (Spring MVC; WebFlux is not supported)
+| Artifact                                   | Spring Boot | Servlet stack    | springdoc | Auto-config registration | Min. JVM |
+|--------------------------------------------|-------------|------------------|-----------|--------------------------|----------|
+| `swagger-dark-theme-spring-boot-starter`   | 3.0 – 4.x   | `jakarta.servlet`| 2.x       | `AutoConfiguration.imports` | Java 21 |
+| `swagger-dark-theme-spring-boot2-starter`  | 2.x         | `javax.servlet`  | 1.x       | `spring.factories`       | Java 8   |
+
+Notes:
+
+- Both artifacts require **springdoc-openapi `webmvc`-ui** (Spring MVC; WebFlux is
+  not supported). The auto-configuration only activates when springdoc is on the
+  classpath.
+- On the legacy artifact, the security helper relies on `WebSecurityCustomizer`,
+  which only exists from **Spring Security 5.4+ (Spring Boot 2.4+)**. On Spring
+  Boot 2.2 / 2.3 it stays inactive and you must permit `/swagger-ui-theme/**` in
+  your own security config (e.g. `web.ignoring().antMatchers("/swagger-ui-theme/**")`).
+
+## Project layout
+
+This is a Maven multi-module reactor; each module has its own Spring Boot parent:
+
+```
+pom.xml             aggregator (packaging=pom, not published)
+starter/            jakarta build — Spring Boot 3/4
+starter-legacy/     javax build   — Spring Boot 2.x
+```
 
 ## Build / publish
 
+The full reactor must be built with **JDK 21** (the `jakarta` module targets Java
+21; the legacy module is cross-compiled to Java 8 via `--release`):
+
 ```bash
-./mvnw clean install   # install to the local ~/.m2
+./mvnw clean install            # build & install both modules to ~/.m2
+```
+
+To build only the legacy module (works on a JDK 8 toolchain):
+
+```bash
+./mvnw -pl starter-legacy clean install
 ```
 
 The `dev.tiagocarvalho` namespace maps to the `tiagocarvalho.dev` domain, which
 allows verifying it on Maven Central (via a DNS TXT record) should you want to
-publish the artifact publicly.
+publish the artifacts publicly.
 
 ## Customization
 
-The theme is plain CSS in `src/main/resources/static/swagger-ui-theme/theme.css`.
-Adjust colors/shades there and release a new version of the artifact.
+The theme is plain CSS in `starter/src/main/resources/static/swagger-ui-theme/theme.css`
+(and the matching copy under `starter-legacy/...`). Adjust colors/shades there and
+release a new version of the artifact.
 
 ## Repository governance (public repo prep)
 

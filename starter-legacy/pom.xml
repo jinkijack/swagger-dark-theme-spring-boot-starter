@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.2.6.RELEASE</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>dev.tiagocarvalho</groupId>
+    <artifactId>swagger-dark-theme-spring-boot2-starter</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>Swagger Dark Theme Spring Boot 2 Starter (legacy, javax)</name>
+    <description>
+        Adds a dark theme and a light/dark toggle button to the springdoc-openapi
+        Swagger UI via auto-configuration. Legacy build for Spring Boot 2.x
+        (javax.servlet, springdoc-openapi 1.x). For Spring Boot 3/4 use
+        swagger-dark-theme-spring-boot-starter instead.
+    </description>
+    <url>https://github.com/jinkijack/swagger-dark-theme-spring-boot-starter</url>
+
+    <licenses>
+        <license>
+            <name>Apache-2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>jinkijack</id>
+            <name>Tiago Carvalho</name>
+            <url>https://tiagocarvalho.dev</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/jinkijack/swagger-dark-theme-spring-boot-starter.git</connection>
+        <developerConnection>scm:git:git@github.com:jinkijack/swagger-dark-theme-spring-boot-starter.git</developerConnection>
+        <url>https://github.com/jinkijack/swagger-dark-theme-spring-boot-starter</url>
+    </scm>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <!-- Spring Security override: WebSecurityCustomizer only exists from 5.4+.
+             Boot 2.2.6 manages Security 5.2.x, so we compile the (optional) security
+             helper against 5.7.x. At runtime it is guarded by @ConditionalOnClass, so
+             on Boot 2.2/2.3 (Security 5.2/5.3) it simply stays inactive. -->
+        <spring-security.version>5.7.11</spring-security.version>
+    </properties>
+
+    <dependencies>
+        <!-- @ConditionalOnClass, @Configuration -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- FilterRegistrationBean -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- WebMvcConfigurer, ResourceHandlerRegistry -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ContentCachingResponseWrapper -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Servlet API (Filter, HttpServletRequest/Response) — javax namespace -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <scope>provided</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- WebSecurityCustomizer (optional: only activates if Spring Security 5.4+ is present) -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-config</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-web</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+</project>
