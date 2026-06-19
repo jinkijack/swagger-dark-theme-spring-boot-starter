@@ -1,5 +1,5 @@
 name: "✨ Feature request"
-description: "Sugira uma melhoria para o projeto"
+description: "Suggest an improvement for this project"
 title: "[Feature]: "
 labels:
   - enhancement
@@ -7,30 +7,30 @@ body:
   - type: markdown
     attributes:
       value: |
-        Obrigado por sugerir uma melhoria.
+        Thanks for suggesting an improvement.
   - type: textarea
     id: problem
     attributes:
-      label: Problema ou necessidade
-      description: Qual problema você quer resolver?
-      placeholder: Descreva o contexto.
+      label: Problem or need
+      description: What problem are you trying to solve?
+      placeholder: Describe the context.
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Solução proposta
-      description: O que você sugere?
+      label: Proposed solution
+      description: What do you suggest?
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternativas consideradas
-      description: Existem outras opções avaliadas?
+      label: Alternatives considered
+      description: Are there other options you evaluated?
   - type: checkboxes
     attributes:
-      label: Validação
+      label: Validation
       options:
-        - label: "Pesquisei issues/discussions existentes antes de abrir esta solicitação."
+        - label: "I searched existing issues/discussions before opening this request."
           required: true

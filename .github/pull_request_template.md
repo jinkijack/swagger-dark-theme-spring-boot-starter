@@ -1,15 +1,15 @@
-## Resumo
-Descreva o objetivo desta alteração.
+## Summary
+Describe the objective of this change.
 
-## Tipo de mudança
-- [ ] Correção de bug
-- [ ] Nova funcionalidade
-- [ ] Refatoração
-- [ ] Documentação
-- [ ] Outro
+## Type of change
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Refactoring
+- [ ] Documentation
+- [ ] Other
 
 ## Checklist
-- [ ] Meu branch está atualizado com a branch principal
-- [ ] Li as diretrizes do repositório
-- [ ] Testei localmente o que foi alterado
-- [ ] Esta alteração não introduz segredos ou credenciais
+- [ ] My branch is up to date with the main branch
+- [ ] I read the repository guidelines
+- [ ] I tested the changes locally
+- [ ] This change does not introduce secrets or credentials

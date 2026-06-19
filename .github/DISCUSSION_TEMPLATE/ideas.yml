@@ -1,28 +1,28 @@
-title: "[Ideia] "
+title: "[Idea] "
 labels:
   - idea
 body:
   - type: markdown
     attributes:
       value: |
-        Compartilhe sua ideia para evolução do projeto.
+        Share your idea for improving the project.
   - type: textarea
     id: problem
     attributes:
-      label: Problema que a ideia resolve
-      description: O que pode ser melhorado?
+      label: Problem the idea solves
+      description: What can be improved?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Proposta
-      description: Como a ideia funcionaria?
-      placeholder: Descreva a proposta de forma objetiva.
+      label: Proposal
+      description: How would the idea work?
+      placeholder: Describe the proposal objectively.
     validations:
       required: true
   - type: textarea
     id: impact
     attributes:
-      label: Impacto esperado
-      description: Qual impacto positivo essa ideia traria?
+      label: Expected impact
+      description: What positive impact would this idea bring?
