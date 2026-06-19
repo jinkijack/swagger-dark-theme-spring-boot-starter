@@ -49,3 +49,20 @@ publish the artifact publicly.
 
 The theme is plain CSS in `src/main/resources/static/swagger-ui-theme/theme.css`.
 Adjust colors/shades there and release a new version of the artifact.
+
+## Repository governance (public repo prep)
+
+This repository includes:
+
+- Issue templates (`.github/ISSUE_TEMPLATE/*`)
+- Discussion templates (`.github/DISCUSSION_TEMPLATE/*`)
+- Pull request template (`.github/pull_request_template.md`)
+- Code owners (`.github/CODEOWNERS`) with `@jinkijack` as required reviewer
+
+To fully enforce branch rules in GitHub, configure branch protection (or a ruleset)
+for your default branch with these options:
+
+1. Require a pull request before merging
+2. Require approvals (minimum 1) and require review from Code Owners
+3. Restrict who can push directly to the protected branch to `@jinkijack` only
+4. Block force pushes and branch deletions
