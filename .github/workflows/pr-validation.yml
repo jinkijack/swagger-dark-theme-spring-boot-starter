@@ -17,10 +17,13 @@ jobs:
           fetch-depth: 0
 
       - name: Require a CHANGELOG.md entry
-        # Skipped for Dependabot (and anyone using the skip-changelog label).
-        # A skipped step still makes the job pass, so the required check stays green.
+        # Only enforced on contribution PRs into develop. Promotion PRs
+        # (develop→release, release→main) and bot back-sync/Dependabot PRs are
+        # exempt. A skipped step still makes the job pass, so the check stays green.
         if: >-
-          ${{ github.event.pull_request.user.login != 'dependabot[bot]' &&
+          ${{ github.base_ref == 'develop' &&
+              github.event.pull_request.user.login != 'dependabot[bot]' &&
+              github.event.pull_request.user.login != 'github-actions[bot]' &&
               !contains(github.event.pull_request.labels.*.name, 'skip-changelog') }}
         run: |
           set -euo pipefail
