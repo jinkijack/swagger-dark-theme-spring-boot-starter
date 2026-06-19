@@ -25,4 +25,59 @@
         <module>starter-legacy</module>
     </modules>
 
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Reproducible builds (Maven Central best practice). Bump on release. -->
+        <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- Fail fast if the reactor is built on the wrong JDK (the jakarta
+                 module requires Java 21). Avoids the cryptic "wrong version 52.0". -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>enforce-build-jdk</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[21,)</version>
+                                    <message>The full reactor must be built with JDK 21+. Build only the legacy module on JDK 8 with: ./mvnw -pl starter-legacy ...</message>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Publishes the reactor to the Sonatype Central Portal as one bundle. -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.7.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <!-- false = upload + validate, then publish manually from the
+                         Portal UI. Set to true to auto-release once validated. -->
+                    <autoPublish>false</autoPublish>
+                    <!-- Do not publish the build aggregator itself. -->
+                    <excludeArtifacts>
+                        <artifact>
+                            <groupId>dev.tiagocarvalho</groupId>
+                            <artifactId>swagger-dark-theme-build</artifactId>
+                        </artifact>
+                    </excludeArtifacts>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>

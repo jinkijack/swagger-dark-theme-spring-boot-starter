@@ -30,3 +30,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Secrets / signing (never commit) ###
+private-key.asc
+**/private-key.asc
+*.gpg
+release-notes.md
