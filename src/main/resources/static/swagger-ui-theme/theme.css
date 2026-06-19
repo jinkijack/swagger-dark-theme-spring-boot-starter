@@ -1,0 +1,269 @@
+.swagger-ui .topbar .topbar-wrapper {
+    align-items: center;
+}
+
+#theme-toggle {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+#theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+#theme-toggle:active {
+    transform: scale(0.92);
+}
+
+#theme-toggle svg {
+    display: block;
+}
+
+html.dark-theme #theme-toggle {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffd76a;
+}
+
+html.dark-theme #theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+html.dark-theme body,
+html.dark-theme .swagger-ui {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+}
+
+html.dark-theme .swagger-ui .topbar {
+    background-color: #161616;
+}
+
+html.dark-theme .swagger-ui .info .title,
+html.dark-theme .swagger-ui .info li,
+html.dark-theme .swagger-ui .info p,
+html.dark-theme .swagger-ui .info table,
+html.dark-theme .swagger-ui .info a,
+html.dark-theme .swagger-ui label,
+html.dark-theme .swagger-ui .opblock-tag,
+html.dark-theme .swagger-ui .opblock-tag small,
+html.dark-theme .swagger-ui .opblock .opblock-summary-description,
+html.dark-theme .swagger-ui .opblock .opblock-summary-operation-id,
+html.dark-theme .swagger-ui .opblock .opblock-summary-path,
+html.dark-theme .swagger-ui .opblock .opblock-summary-path__deprecated,
+html.dark-theme .swagger-ui .parameter__name,
+html.dark-theme .swagger-ui .parameter__type,
+html.dark-theme .swagger-ui .parameter__in,
+html.dark-theme .swagger-ui table thead tr td,
+html.dark-theme .swagger-ui table thead tr th,
+html.dark-theme .swagger-ui .response-col_status,
+html.dark-theme .swagger-ui .response-col_description,
+html.dark-theme .swagger-ui .responses-inner h4,
+html.dark-theme .swagger-ui .responses-inner h5,
+html.dark-theme .swagger-ui .model-title,
+html.dark-theme .swagger-ui .model,
+html.dark-theme .swagger-ui .prop-type,
+html.dark-theme .swagger-ui .tab li,
+html.dark-theme .swagger-ui .markdown p,
+html.dark-theme .swagger-ui .markdown li {
+    color: #d4d4d4;
+}
+
+html.dark-theme .swagger-ui .scheme-container {
+    background-color: #252525;
+    box-shadow: none;
+}
+
+html.dark-theme .swagger-ui .opblock {
+    background: #252525;
+    border-color: #3a3a3a;
+    box-shadow: none;
+}
+
+html.dark-theme .swagger-ui .opblock .opblock-summary {
+    border-color: #3a3a3a;
+}
+
+html.dark-theme .swagger-ui .opblock-description-wrapper,
+html.dark-theme .swagger-ui .opblock-external-docs-wrapper,
+html.dark-theme .swagger-ui .opblock-title_normal {
+    color: #d4d4d4;
+}
+
+html.dark-theme .swagger-ui .opblock-body,
+html.dark-theme .swagger-ui .opblock-body pre {
+    background: #1e1e1e;
+}
+
+html.dark-theme .swagger-ui section.models {
+    background: #252525;
+    border-color: #3a3a3a;
+}
+
+html.dark-theme .swagger-ui section.models.is-open h4 {
+    border-color: #3a3a3a;
+    color: #d4d4d4;
+}
+
+html.dark-theme .swagger-ui .model-box {
+    background: #2b2b2b;
+}
+
+html.dark-theme .swagger-ui input[type=text],
+html.dark-theme .swagger-ui input[type=password],
+html.dark-theme .swagger-ui input[type=email],
+html.dark-theme .swagger-ui input[type=search],
+html.dark-theme .swagger-ui select,
+html.dark-theme .swagger-ui textarea {
+    background: #2b2b2b;
+    color: #d4d4d4;
+    border-color: #555555;
+}
+
+html.dark-theme .swagger-ui table tbody tr td {
+    border-color: #3a3a3a;
+    color: #d4d4d4;
+}
+
+html.dark-theme .swagger-ui .btn {
+    color: #d4d4d4;
+    border-color: #555555;
+}
+
+html.dark-theme .swagger-ui .highlight-code,
+html.dark-theme .swagger-ui .microlight {
+    background: #161616;
+}
+
+html.dark-theme .swagger-ui .dialog-ux .modal-ux {
+    background: #252525;
+    border-color: #3a3a3a;
+}
+
+html.dark-theme .swagger-ui .dialog-ux .modal-ux-header h3,
+html.dark-theme .swagger-ui .dialog-ux .modal-ux-content h4,
+html.dark-theme .swagger-ui .dialog-ux .modal-ux-content p {
+    color: #d4d4d4;
+}
+
+/* Section bars: Parameters / Request body / Responses */
+html.dark-theme .swagger-ui .opblock .opblock-section-header {
+    background: #2a2a2a;
+    box-shadow: none;
+}
+
+html.dark-theme .swagger-ui .opblock .opblock-section-header h4,
+html.dark-theme .swagger-ui .opblock .opblock-section-header > label,
+html.dark-theme .swagger-ui .opblock-section-header label,
+html.dark-theme .swagger-ui .table-container,
+html.dark-theme .swagger-ui .parameter__name.required,
+html.dark-theme .swagger-ui .response-col_links {
+    color: #d4d4d4;
+}
+
+/* Internal Swagger buttons (schema/operation toggles) must not inherit
+   the browser's default light <button> background */
+html.dark-theme .swagger-ui button.model-box-control,
+html.dark-theme .swagger-ui button.models-control,
+html.dark-theme .swagger-ui button.opblock-summary-control,
+html.dark-theme .swagger-ui button.tab-header,
+html.dark-theme .swagger-ui section.models button,
+html.dark-theme .swagger-ui .opblock-tag button,
+html.dark-theme .swagger-ui .expand-methods,
+html.dark-theme .swagger-ui .expand-operation {
+    background: transparent;
+    color: #d4d4d4;
+}
+
+/* Schema list (models) */
+html.dark-theme .swagger-ui section.models .model-container,
+html.dark-theme .swagger-ui section.models .model-container:hover {
+    background: #2b2b2b;
+}
+
+html.dark-theme .swagger-ui .model-title,
+html.dark-theme .swagger-ui .model .property,
+html.dark-theme .swagger-ui .model .property-row td,
+html.dark-theme .swagger-ui .prop-name,
+html.dark-theme .swagger-ui .prop-format {
+    color: #d4d4d4;
+}
+
+/* Media type / accept selectors */
+html.dark-theme .swagger-ui .content-type,
+html.dark-theme .swagger-ui select.content-type {
+    background: #2b2b2b;
+    color: #d4d4d4;
+    border-color: #555555;
+}
+
+/* Parameter and response tables */
+html.dark-theme .swagger-ui table.parameters thead tr th,
+html.dark-theme .swagger-ui table.parameters tbody tr td,
+html.dark-theme .swagger-ui table.responses-table thead tr td,
+html.dark-theme .swagger-ui table.responses-table tbody tr td {
+    border-color: #3a3a3a;
+    color: #d4d4d4;
+}
+
+/* Schemas (JSON Schema 2020-12 render): title/attributes in white */
+html.dark-theme .swagger-ui .json-schema-2020-12__title,
+html.dark-theme .swagger-ui .json-schema-2020-12-keyword__name,
+html.dark-theme .swagger-ui .json-schema-2020-12-property__name,
+html.dark-theme .swagger-ui .json-schema-2020-12-accordion,
+html.dark-theme .swagger-ui .json-schema-2020-12-expand-deep-button {
+    color: #ffffff;
+}
+
+html.dark-theme .swagger-ui .json-schema-2020-12__attribute,
+html.dark-theme .swagger-ui .json-schema-2020-12-keyword__value,
+html.dark-theme .swagger-ui .json-schema-2020-12-keyword__name--secondary {
+    color: #b5b5b5;
+}
+
+/* Endpoint bar tinted with the HTTP method color */
+html.dark-theme .swagger-ui .opblock.opblock-get .opblock-summary {
+    background: rgba(97, 175, 254, 0.12);
+}
+
+html.dark-theme .swagger-ui .opblock.opblock-post .opblock-summary {
+    background: rgba(73, 204, 144, 0.12);
+}
+
+html.dark-theme .swagger-ui .opblock.opblock-put .opblock-summary {
+    background: rgba(252, 161, 48, 0.12);
+}
+
+html.dark-theme .swagger-ui .opblock.opblock-delete .opblock-summary {
+    background: rgba(249, 62, 62, 0.12);
+}
+
+html.dark-theme .swagger-ui .opblock.opblock-patch .opblock-summary {
+    background: rgba(80, 227, 194, 0.12);
+}
+
+html.dark-theme .swagger-ui .opblock.opblock-head .opblock-summary {
+    background: rgba(144, 18, 254, 0.12);
+}
+
+html.dark-theme .swagger-ui .opblock.opblock-options .opblock-summary {
+    background: rgba(13, 90, 167, 0.12);
+}
+
+/* Authorization lock: lighter against the dark background */
+html.dark-theme .swagger-ui .authorization__btn,
+html.dark-theme .swagger-ui .authorization__btn svg {
+    fill: #cfcfcf;
+}
