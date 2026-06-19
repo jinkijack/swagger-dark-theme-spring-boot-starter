@@ -37,6 +37,10 @@ jobs:
   dependency-review:
     name: Dependency review
     runs-on: ubuntu-latest
+    # Free on public repos; needs GitHub Advanced Security on private repos.
+    # Skips (and the required check passes) while the repo is private, then runs
+    # automatically once it is made public.
+    if: ${{ github.event.repository.visibility == 'public' }}
     steps:
       - uses: actions/checkout@v4
 
