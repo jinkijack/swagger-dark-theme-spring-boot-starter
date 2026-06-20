@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- No functional changes; version bump to trigger the first Maven Central
+  publication now that the `dev.tiagocarvalho` namespace and signing
+  credentials are configured.
+
 ## [1.0.1] - 2026-06-20
 
 ### Fixed

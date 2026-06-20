@@ -6,7 +6,7 @@
 
     <groupId>dev.tiagocarvalho</groupId>
     <artifactId>swagger-dark-theme-build</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <packaging>pom</packaging>
 
     <name>Swagger Dark Theme (build aggregator)</name>
