@@ -12,15 +12,18 @@ jobs:
     name: Changelog updated
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Require a CHANGELOG.md entry
-        # Skipped for Dependabot (and anyone using the skip-changelog label).
-        # A skipped step still makes the job pass, so the required check stays green.
+        # Only enforced on contribution PRs into develop. Promotion PRs
+        # (develop→release, release→main) and bot back-sync/Dependabot PRs are
+        # exempt. A skipped step still makes the job pass, so the check stays green.
         if: >-
-          ${{ github.event.pull_request.user.login != 'dependabot[bot]' &&
+          ${{ github.base_ref == 'develop' &&
+              github.event.pull_request.user.login != 'dependabot[bot]' &&
+              github.event.pull_request.user.login != 'github-actions[bot]' &&
               !contains(github.event.pull_request.labels.*.name, 'skip-changelog') }}
         run: |
           set -euo pipefail
@@ -37,11 +40,15 @@ jobs:
   dependency-review:
     name: Dependency review
     runs-on: ubuntu-latest
+    # Free on public repos; needs GitHub Advanced Security on private repos.
+    # Skips (and the required check passes) while the repo is private, then runs
+    # automatically once it is made public.
+    if: ${{ github.event.repository.visibility == 'public' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Review dependencies for known vulnerabilities
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
           comment-summary-in-pr: on-failure

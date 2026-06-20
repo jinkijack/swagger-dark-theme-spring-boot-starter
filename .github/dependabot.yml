@@ -15,8 +15,11 @@ updates:
     # Never auto-bump majors: that would cross the javax↔jakarta boundary and break
     # the legacy module. Major upgrades are reviewed and applied manually.
     ignore:
+      # The Spring Boot parent is pinned per module on purpose (modern = 4.x,
+      # legacy = 2.2.6 to keep the javax floor). The two modules MUST stay on
+      # different versions, so Dependabot must never touch the parent — it is
+      # bumped manually. (Grouping otherwise mangles the two parents together.)
       - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "org.springframework:*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "org.springframework.security:*"
