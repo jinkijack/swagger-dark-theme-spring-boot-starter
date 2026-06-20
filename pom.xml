@@ -29,6 +29,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- Reproducible builds (Maven Central best practice). Bump on release. -->
         <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
+        <!-- The aggregator itself is never published (Central excludes it; this skips
+             it for the plain GitHub Packages deploy too). -->
+        <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
 
     <build>
@@ -56,28 +59,39 @@
                     </execution>
                 </executions>
             </plugin>
-
-            <!-- Publishes the reactor to the Sonatype Central Portal as one bundle. -->
-            <plugin>
-                <groupId>org.sonatype.central</groupId>
-                <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.11.0</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <publishingServerId>central</publishingServerId>
-                    <!-- false = upload + validate, then publish manually from the
-                         Portal UI. Set to true to auto-release once validated. -->
-                    <autoPublish>false</autoPublish>
-                    <!-- Do not publish the build aggregator itself. -->
-                    <excludeArtifacts>
-                        <artifact>
-                            <groupId>dev.tiagocarvalho</groupId>
-                            <artifactId>swagger-dark-theme-build</artifactId>
-                        </artifact>
-                    </excludeArtifacts>
-                </configuration>
-            </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Maven Central publishing. Only active with -Prelease, so a plain
+             `mvn deploy` (used for GitHub Packages) goes through the standard
+             maven-deploy-plugin instead of this extension. -->
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.11.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <!-- false = upload + validate, then publish manually from
+                                 the Portal UI. Set to true to auto-release. -->
+                            <autoPublish>false</autoPublish>
+                            <!-- Do not publish the build aggregator itself. -->
+                            <excludeArtifacts>
+                                <artifact>
+                                    <groupId>dev.tiagocarvalho</groupId>
+                                    <artifactId>swagger-dark-theme-build</artifactId>
+                                </artifact>
+                            </excludeArtifacts>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
 </project>
