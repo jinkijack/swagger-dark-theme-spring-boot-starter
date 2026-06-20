@@ -6,10 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 > **How this file is maintained**
-> Every pull request must add an entry under `## [Unreleased]` (this is enforced by
-> CI). When a release reaches `main`, the release pipeline automatically converts
-> `## [Unreleased]` into a versioned section and opens a fresh, empty `## [Unreleased]`
-> for the next cycle. Do not edit released sections by hand.
+> Every pull request into `develop` must add an entry under `## [Unreleased]` (this is
+> enforced by CI). When a `develop → release` PR is merged, the Release pipeline
+> automatically converts `## [Unreleased]` into a versioned section on `release` and
+> opens a fresh, empty `## [Unreleased]`, then back-syncs it to `develop`. Do not edit
+> released sections by hand.
 
 ## [Unreleased]
 

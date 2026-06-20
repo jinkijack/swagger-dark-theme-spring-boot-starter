@@ -1,0 +1,136 @@
+name: Deploy
+
+# Triggered when a release → main PR is merged into main.
+# The CHANGELOG is already finalized (it came in via the PR), so this job does
+# NOT write to the main branch. It:
+#   - publishes to GitHub Packages (always — uses the built-in GITHUB_TOKEN)
+#   - publishes to Maven Central too, if the Central/GPG secrets are configured
+#   - attaches the JARs to a GitHub Release and creates the tag vX.Y.Z
+# Tags/releases are not branch refs, so no branch-protection bypass is needed.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # create tag + release
+  packages: write   # publish to GitHub Packages
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: Should deploy?
+    runs-on: ubuntu-latest
+    outputs:
+      proceed: ${{ steps.check.outputs.proceed }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - id: check
+        run: |
+          set -euo pipefail
+          version="$(grep -m1 '<version>' pom.xml | sed -E 's/.*<version>(.*)<\/version>.*/\1/')"
+          if git ls-remote --tags origin "refs/tags/v${version}" | grep -q .; then
+            echo "Tag v${version} already exists — nothing to deploy."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "Deploying version ${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "proceed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Publish, tag & release
+    needs: guard
+    if: needs.guard.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Configure Maven settings (Central + GitHub Packages servers)
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'EOF'
+          <settings>
+            <servers>
+              <server>
+                <id>central</id>
+                <username>${env.CENTRAL_USERNAME}</username>
+                <password>${env.CENTRAL_PASSWORD}</password>
+              </server>
+              <server>
+                <id>github</id>
+                <username>${env.GH_PKG_USER}</username>
+                <password>${env.GH_PKG_TOKEN}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+
+      - name: Detect Maven Central capability
+        id: caps
+        run: |
+          if [ -n "${{ secrets.CENTRAL_TOKEN_USERNAME }}" ] && [ -n "${{ secrets.GPG_PRIVATE_KEY }}" ]; then
+            echo "central=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Central/GPG secrets not configured — publishing to GitHub Packages only."
+            echo "central=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to GitHub Packages
+        env:
+          GH_PKG_USER: ${{ github.actor }}
+          GH_PKG_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./mvnw -B -ntp clean deploy \
+            -DaltDeploymentRepository=github::https://maven.pkg.github.com/${{ github.repository }}
+
+      - name: Import GPG key
+        if: steps.caps.outputs.central == 'true'
+        uses: crazy-max/ghaction-import-gpg@v7
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+
+      - name: Publish to Maven Central
+        if: steps.caps.outputs.central == 'true'
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: ./mvnw -B -ntp -Prelease clean deploy -Dgpg.passphrase="${GPG_PASSPHRASE}"
+
+      - name: Extract release notes
+        run: |
+          set -euo pipefail
+          awk -v ver="$VERSION" '
+            $0 ~ "^## \\[" ver "\\]" {f=1; next}
+            /^## \[/ && f {f=0}
+            f {print}
+          ' CHANGELOG.md > release-notes.md
+
+      - name: Create tag, GitHub Release and attach JARs
+        run: |
+          set -euo pipefail
+          gh release create "v${VERSION}" \
+            --target "${GITHUB_SHA}" \
+            --title "v${VERSION}" \
+            --notes-file release-notes.md \
+            starter/target/*.jar starter-legacy/target/*.jar
