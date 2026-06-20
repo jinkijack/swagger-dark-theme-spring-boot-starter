@@ -13,7 +13,7 @@
 
     <groupId>dev.tiagocarvalho</groupId>
     <artifactId>swagger-dark-theme-spring-boot2-starter</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <packaging>jar</packaging>
 
     <name>Swagger Dark Theme Spring Boot 2 Starter (legacy, javax)</name>
