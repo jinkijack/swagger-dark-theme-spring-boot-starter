@@ -1,9 +1,12 @@
 .swagger-ui .topbar .topbar-wrapper {
+    display: flex;
     align-items: center;
 }
 
 #theme-toggle {
-    margin-left: auto;
+    margin-left: 16px;
+    margin-right: 12px;
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
