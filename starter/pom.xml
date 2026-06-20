@@ -149,6 +149,21 @@
                             </execution>
                         </executions>
                     </plugin>
+                    <!-- Publishes to Maven Central via the Central Portal API. Declared
+                         here (not just in the aggregator pom.xml) because this module
+                         does not inherit from the aggregator: it has its own Spring Boot
+                         parent. Without this, `deploy` falls back to the plain
+                         maven-deploy-plugin, which has no repository to push to. -->
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.11.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>false</autoPublish>
+                        </configuration>
+                    </plugin>
                 </plugins>
             </build>
         </profile>
