@@ -14,6 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-06-20
+
+### Fixed
+
+- Removed the `central-publishing-maven-plugin` from the build aggregator's
+  `pom.xml`: it isn't published, but the plugin's `publish` goal still ran
+  against it (the `excludeArtifacts` workaround had invalid syntax for plugin
+  0.11.0 — `<artifact>` must be a plain string, not a nested element — and
+  isn't needed now that `starter`/`starter-legacy` each publish themselves).
+  Version bump because 1.0.4 was already published to GitHub Packages by the
+  earlier, partially-successful attempt.
+
 ## [1.0.4] - 2026-06-20
 
 ### Fixed
