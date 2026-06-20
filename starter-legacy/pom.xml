@@ -148,10 +148,12 @@
                             </execution>
                         </executions>
                     </plugin>
-                    <!-- GPG signatures (.asc) for every artifact -->
+                    <!-- GPG signatures (.asc) for every artifact. Explicit version:
+                         the Boot 2.2.6 parent does not manage maven-gpg-plugin. -->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.7</version>
                         <executions>
                             <execution>
                                 <id>sign-artifacts</id>
