@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-06-20
+
+### Fixed
+
+- Increased the spacing between the theme toggle button and the Swagger UI search
+  bar in the topbar (the button was flush against the search input).
+
 ## [1.0.0] - 2026-06-20
 
 ### Added
