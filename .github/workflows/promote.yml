@@ -1,56 +1,45 @@
-name: Promote
+name: Promote (develop → release)
 
-# Opens a promotion pull request for the GitFlow pipeline.
-# Run it from the Actions tab and pick the direction.
+# When something lands on develop, (re)open the promotion PR develop → release.
+# Merging that PR triggers the Release pipeline.
 
 on:
+  push:
+    branches: [develop]
   workflow_dispatch:
-    inputs:
-      direction:
-        description: Which promotion PR to open
-        required: true
-        type: choice
-        options:
-          - develop-to-release
-          - release-to-main
 
 permissions:
   contents: read
   pull-requests: write
 
+concurrency:
+  group: promote-develop-release
+  cancel-in-progress: true
+
 jobs:
   open-pr:
-    name: Open promotion PR
+    name: Open develop → release PR
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - name: Resolve branches
-        id: branches
-        run: |
-          if [ "${{ inputs.direction }}" = "develop-to-release" ]; then
-            echo "head=develop" >> "$GITHUB_OUTPUT"
-            echo "base=release" >> "$GITHUB_OUTPUT"
-          else
-            echo "head=release" >> "$GITHUB_OUTPUT"
-            echo "base=main" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Create or update the PR
+      - name: Open or update the promotion PR
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HEAD: ${{ steps.branches.outputs.head }}
-          BASE: ${{ steps.branches.outputs.base }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if gh pr list --head "$HEAD" --base "$BASE" --state open --json number --jq 'length' | grep -q '^[1-9]'; then
-            echo "A PR $HEAD → $BASE is already open."
+          git fetch --no-tags origin release
+          if git diff --quiet origin/release...HEAD; then
+            echo "develop has no changes over release — nothing to promote."
             exit 0
           fi
-          gh pr create \
-            --head "$HEAD" \
-            --base "$BASE" \
-            --title "chore: promote $HEAD → $BASE" \
-            --body "Automated promotion PR ($HEAD → $BASE). Merging \`release\` into \`main\` triggers the release pipeline."
+          if gh pr list --head develop --base release --state open --json number --jq 'length' | grep -q '^[1-9]'; then
+            echo "A develop → release PR is already open; it now reflects the latest develop."
+          else
+            gh pr create --head develop --base release \
+              --title "chore: promote develop → release" \
+              --body "Automated promotion. Merging this **finalizes the CHANGELOG** on \`release\` and opens the \`release → main\` PR (the Release pipeline)."
+          fi

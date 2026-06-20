@@ -4,10 +4,19 @@ This repo uses a simplified **GitFlow** with three long-lived branches and fully
 automated release + changelog handling.
 
 ```
-feature/* ──PR──▶ develop ──promote PR──▶ release ──promote PR──▶ main ──▶ Maven Central
-                     ▲                                              │
-                     └──────────── back-sync changelog ◀───────────┘
+feature/* ─PR▶ develop ─PR▶ release ─PR▶ main ─▶ Deploy (publish + tag + release)
+                  ▲           │  └ finalize CHANGELOG here (on release)
+                  └ back-sync PR ┘
 ```
+
+Each step is triggered automatically by merging the previous PR:
+
+- merge into **develop** → opens the **develop → release** PR (`Promote`)
+- merge into **release** → **finalizes the CHANGELOG on `release`** and opens the
+  **release → main** + **release → develop** PRs (`Release (prepare)`)
+- merge into **main** → **`Deploy`** only: builds/publishes, creates tag `vX.Y.Z` and
+  the GitHub Release. **Automation never writes to the `main` branch ref** — `main`
+  only receives the PR, so no branch-protection bypass is needed there.
 
 ## Branches
 
@@ -31,22 +40,20 @@ feature/* ──PR──▶ develop ──promote PR──▶ release ──prom
 
 ## Cutting a release
 
-1. **Promote `develop → release`:** Actions tab → **Promote** → `develop-to-release`.
-   Review and merge the PR.
-2. **Open the release PR `release → main`:** Actions tab → **Promote** →
-   `release-to-main`. Review and merge it.
-3. **Merging into `main` triggers `Release`** automatically. It:
+1. **Merge work into `develop`.** This auto-opens (or updates) the
+   **develop → release** PR. Review and merge it.
+2. **Merging into `release` runs `Release (prepare)`**, which:
    - confirms `## [Unreleased]` has content (otherwise it does nothing);
    - reads the version from the aggregator `pom.xml`;
-   - rewrites `## [Unreleased]` → `## [X.Y.Z] - <date>` and inserts a fresh empty
-     `## [Unreleased]`;
-   - builds, GPG-signs and **deploys both artifacts to Maven Central**
-     (only if the publishing secrets are configured — see below);
-   - commits the finalized changelog to `main` and creates tag `vX.Y.Z` + a GitHub
-     Release;
-   - **opens back-sync PRs `main → develop` and `main → release`** so every branch
-     ends with the new version entry and a fresh empty `## [Unreleased]`.
-4. Merge the two back-sync PRs. Done — all three branches are aligned.
+   - rewrites `## [Unreleased]` → `## [X.Y.Z] - <date>` + a fresh empty
+     `## [Unreleased]` and **commits it to `release`**;
+   - opens the **release → main** PR and the **release → develop** back-sync PR.
+3. **Merge the `release → main` PR.** That runs **`Deploy`**, which:
+   - builds, GPG-signs and **deploys both artifacts to Maven Central** (only if the
+     publishing secrets are configured — see below);
+   - creates tag `vX.Y.Z` and the GitHub Release (no commit to `main`).
+4. **Merge the `release → develop` back-sync PR** so `develop` carries the finalized
+   changelog. Done — all three branches are aligned.
 
 > The release version is whatever the poms currently declare. Bump the `<version>`
 > in `pom.xml`, `starter/pom.xml` and `starter-legacy/pom.xml` (on `develop`) when you
