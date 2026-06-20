@@ -14,6 +14,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-06-20
+
+### Fixed
+
+- Added the `central-publishing-maven-plugin` to the `starter` and
+  `starter-legacy` release profiles (it previously only lived in the build
+  aggregator's pom, which neither module inherits from, so `deploy` fell back
+  to the plain `maven-deploy-plugin` with no repository configured). Version
+  bump to 1.0.3 because 1.0.2 was already published to GitHub Packages
+  (immutable) by the failed attempt.
+
 ## [1.0.2] - 2026-06-20
 
 ### Changed
